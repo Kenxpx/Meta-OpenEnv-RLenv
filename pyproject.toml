@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openenv-chiefflow"
+version = "0.1.0"
+description = "ChiefFlow world-model and integrity benchmark for executive operations"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Sachin Bind" },
+]
+keywords = ["openenv", "chiefflow", "executive-ops", "world-models", "agentic-rl"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "License :: OSI Approved :: BSD License",
+    "Intended Audience :: Developers",
+    "Typing :: Typed",
+]
+dependencies = [
+    "openenv-core[core]>=0.2.3",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.24.0",
+    "pydantic>=2.8.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0",
+]
+train = [
+    "accelerate>=1.0.0",
+    "datasets>=2.20.0",
+    "transformers>=4.45.0",
+    "trl>=0.25.0",
+]
+
+[project.scripts]
+server = "chiefflow.server.app:main"
+
+[project.urls]
+Homepage = "https://huggingface.co/spaces/Kenxpx/chiefflow"
+Repository = "https://github.com/Kenxpx/chiefflow"
+
+[tool.setuptools]
+include-package-data = true
+packages = ["chiefflow", "chiefflow.server"]
+package-dir = { "chiefflow" = ".", "chiefflow.server" = "server" }
